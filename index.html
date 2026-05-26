@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Random Quote App</title>
+
+  <style>
+    body{
+      margin:0;
+      padding:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#f2f2f2;
+      font-family:Arial, sans-serif;
+    }
+
+    .container{
+      background:white;
+      padding:30px;
+      width:400px;
+      text-align:center;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      color:#333;
+      margin-bottom:20px;
+    }
+
+    #quote{
+      font-size:22px;
+      color:#444;
+      margin-bottom:15px;
+    }
+
+    #author{
+      font-size:18px;
+      color:#777;
+      margin-bottom:20px;
+    }
+
+    button{
+      padding:10px 20px;
+      background:#333;
+      color:white;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    button:hover{
+      background:#555;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Quote Generator</h1>
+
+    <p id="quote">Click the button for a quote</p>
+
+    <p id="author"></p>
+
+    <button onclick="showQuote()">New Quote</button>
+  </div>
+
+  <script>
+
+    const quotes = [
+      {
+        text: "Believe you can and you're halfway there.",
+        author: "Theodore Roosevelt"
+      },
+
+      {
+        text: "Dream big and dare to fail.",
+        author: "Norman Vaughan"
+      },
+
+      {
+        text: "Success is the sum of small efforts repeated daily.",
+        author: "Robert Collier"
+      },
+
+      {
+        text: "Do something today that your future self will thank you for.",
+        author: "Sean Patrick Flanery"
+      },
+
+      {
+        text: "Stay hungry, stay foolish.",
+        author: "Steve Jobs"
+      }
+    ];
+
+    function showQuote(){
+
+      let randomIndex = Math.floor(Math.random() * quotes.length);
+
+      document.getElementById("quote").innerText =
+        quotes[randomIndex].text;
+
+      document.getElementById("author").innerText =
+        "- " + quotes[randomIndex].author;
+    }
+
+    // Show random quote when app opens
+    window.onload = showQuote;
+
+  </script>
+
+</body>
+</html>
